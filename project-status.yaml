@@ -90,29 +90,39 @@ completed_steps:
 - id: step-26
   title: OpenAI Plugin-distribution
   result: passed
+- id: migration-1.7.1
+  title: Migrering till GPT Byggaren 1.7.1
+  result: passed_locally
 validation:
-  last_result: passed
+  last_result: passed_locally
   checks:
   - id: regression-tests
     result: passed
-    report: reports/step-15-tests.txt
-  - id: project-lint
+    report: docs/migration-1.7.1.md
+  - id: canonical-lint
     result: passed
-    report: reports/step-15-lint.json
+    report: docs/migration-1.7.1.md
   - id: model-robustness
     result: passed
-    report: reports/step-15-model-robustness.txt
-  - id: project-hygiene-prebuild
+    report: docs/migration-1.7.1.md
+  - id: project-hygiene
     result: passed
-    report: reports/step-15-hygiene-prebuild.json
+    report: docs/migration-1.7.1.md
   - id: distribution-validation
     result: passed
-    report: reports/step-15-distribution-validation.txt
+    report: docs/migration-1.7.1.md
+  - id: current-delivery-contract
+    result: passed
+    report: docs/migration-1.7.1.md
+  - id: engine-handoff
+    result: passed
+    report: docs/migration-1.7.1.md
 project_hygiene:
   last_result: passed
-  report: reports/step-15-hygiene-prebuild.json
+  report: docs/migration-1.7.1.md
 blocking_issues: []
 next_step:
-  recommended: usage-driven-maintenance
-  title: Fortsätt utifrån verkliga användningsbehov
-  reason: OpenAI Plugin-distributionen är aktiverad och validerad tillsammans med Chat, Custom GPT och OpenCode. Nya förändringar bör prioriteras utifrån faktisk användning, runtime-behov, återkommande catalog-only-behov eller identifierade kvalitetsbrister.
+  recommended: verify-ci-and-hosts
+  title: Verifiera GitHub Actions och runtimevärdar
+  reason: Lokala tester och åtta arkiv är verifierade. GitHub CI, release och värdmiljöparitet
+    återstår.

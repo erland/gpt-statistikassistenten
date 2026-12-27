@@ -2,7 +2,7 @@
 
 ## Resultat
 
-Plugin ZIP innehåller `skills/statistikassistenten/scripts/` och källregistret som Skill-resurser. Den separat levererade Engine ZIP innehåller samma statistikskript, ett fristående självtest samt `engine-package.json` med SHA-256 per resurs och Pythonberoendet `PyYAML>=6.0`. Ingen automatisk Engine-installation eller exekveringsrätt i OpenAI Plugin kan härledas enbart av att dessa filer finns.
+Plugin ZIP innehåller skript under de tre deklarerade `skills/<skill-id>/scripts/` och källregistret som Skill-resurser. Den separat levererade Engine ZIP innehåller samma statistikskript, ett fristående självtest samt `engine-package.json` med SHA-256 per resurs och Pythonberoendet `PyYAML>=6.0`. Ingen automatisk Engine-installation eller exekveringsrätt i OpenAI Plugin kan härledas enbart av att dessa filer finns.
 
 ## Kontroller
 
