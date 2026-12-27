@@ -79,6 +79,11 @@
         },
         "additionalProperties": false
       }
+    },
+    "resource_policy": {
+      "enum": [
+        "explicit"
+      ]
     }
   },
   "additionalProperties": false

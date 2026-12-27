@@ -48,11 +48,11 @@
     "source_type": "directory",
     "source_unchanged": true,
     "project_root": ".",
-    "destination": "/mnt/data/work_stat/upgraded"
+    "destination": "/workspace/scratch/e28a39bc91ea/migrated"
   },
   "custom_gpt_retirement": {
-    "result": "changed",
-    "previously_enabled": true,
+    "result": "no_changes",
+    "previously_enabled": false,
     "legacy_configuration_preserved": true,
     "automatic_plugin_conversion": false
   },
@@ -76,10 +76,12 @@
         "scripts/arbetsformedlingen_adapter.py",
         "scripts/bis_adapter.py",
         "scripts/bra_adapter.py",
+        "scripts/build_distributions.py",
         "scripts/calculation_engine.py",
         "scripts/comext_adapter.py",
         "scripts/ecb_adapter.py",
         "scripts/energimyndigheten_adapter.py",
+        "scripts/engine_selftest.py",
         "scripts/euda_adapter.py",
         "scripts/eurostat_adapter.py",
         "scripts/external_source_validator.py",
@@ -87,6 +89,10 @@
         "scripts/forsakringskassan_adapter.py",
         "scripts/jordbruksverket_adapter.py",
         "scripts/kolada_adapter.py",
+        "scripts/lib/canonical_skill_sources.py",
+        "scripts/lib/engine_package.py",
+        "scripts/lib/project_model.py",
+        "scripts/lib/project_resource_audit.py",
         "scripts/oecd_adapter.py",
         "scripts/opencode_dispatch.py",
         "scripts/postprocess_opencode.py",
@@ -101,6 +107,9 @@
         "scripts/statskontoret_adapter.py",
         "scripts/svk_adapter.py",
         "scripts/tullverket_adapter.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_portable_skills.py",
+        "scripts/verify_plugin_engine_handoff.py",
         "scripts/who_adapter.py",
         "scripts/worldbank_adapter.py",
         "tools/gpt_builder/build_distributions.py",
@@ -127,11 +136,11 @@
     "result": "not_applicable"
   },
   "apply": {
-    "result": "changed"
+    "result": "no_changes"
   },
   "engine_migration": {
-    "engine_required": "needs_review",
-    "engine_status": "review_required",
+    "engine_required": true,
+    "engine_status": "offline_integrity_and_execution_verified",
     "engine_candidates": [
       "scripts/__init__.py",
       "scripts/adaptive_source_planner.py",
@@ -142,6 +151,7 @@
       "scripts/comext_adapter.py",
       "scripts/ecb_adapter.py",
       "scripts/energimyndigheten_adapter.py",
+      "scripts/engine_selftest.py",
       "scripts/euda_adapter.py",
       "scripts/eurostat_adapter.py",
       "scripts/external_source_validator.py",
@@ -149,6 +159,10 @@
       "scripts/forsakringskassan_adapter.py",
       "scripts/jordbruksverket_adapter.py",
       "scripts/kolada_adapter.py",
+      "scripts/lib/canonical_skill_sources.py",
+      "scripts/lib/engine_package.py",
+      "scripts/lib/project_model.py",
+      "scripts/lib/project_resource_audit.py",
       "scripts/oecd_adapter.py",
       "scripts/opencode_dispatch.py",
       "scripts/postprocess_opencode.py",
@@ -163,6 +177,8 @@
       "scripts/statskontoret_adapter.py",
       "scripts/svk_adapter.py",
       "scripts/tullverket_adapter.py",
+      "scripts/validate_portable_skills.py",
+      "scripts/verify_plugin_engine_handoff.py",
       "scripts/who_adapter.py",
       "scripts/worldbank_adapter.py",
       "tests/test_adaptive_source_planner_runtime.py",
@@ -179,8 +195,10 @@
       "tests/test_external_source_quality_gate.py",
       "tests/test_external_source_validator.py",
       "tests/test_international_sources.py",
+      "tests/test_modular_behavior_contract.py",
       "tests/test_more_open_sources.py",
       "tests/test_opencode_dispatch.py",
+      "tests/test_plugin_engine_handoff.py",
       "tests/test_presentation_export.py",
       "tests/test_quality_gate.py",
       "tests/test_scb_adapter.py",
@@ -193,27 +211,79 @@
       "tools/gpt_builder/project_hygiene.py",
       "tools/gpt_builder/validate_model_robustness.py"
     ],
-    "engine_configuration_present": false,
-    "engine_selftest_verified": false,
-    "plugin_repair_status": "needs_rebuild_and_host_verification",
+    "existing_engine_package": {
+      "detected": false,
+      "packager_scripts": [],
+      "archives": [],
+      "manifests": [],
+      "canonical_format_detected": false,
+      "project_specific_format_detected": false,
+      "comparison": "no_existing_package_evidence",
+      "integrity_verified": false,
+      "executable_verified": false,
+      "migration_automatic": false
+    },
+    "engine_configuration_present": true,
+    "engine_selftest_verified": true,
+    "plugin_repair_status": "structurally_verified_pending_host_acceptance",
     "runtime_parity_status": "unverified",
     "automatic_plugin_repair": false,
     "automatic_engine_activation": false,
     "release_ready": false,
     "required_actions": [
-      "Classify candidate Python scripts as Plugin runtime requirements, tests, or build-only tools.",
-      "If executable Plugin scripts are required, declare engine.resources and a real engine.selftest.",
       "Rebuild Plugin using the current canonical distribution builder; inspect Skills and resources.",
-      "Validate all five distributions and test the Plugin in its actual host.",
+      "Validate all enabled distributions and test the Plugin in its actual host.",
       "Install/verify the current canonical builder only after reviewing the copied project schema and preserving project-specific files."
     ]
   },
   "canonical_build_upgrade": {
-    "status": "blocked",
-    "stage": "canonical_engine_install",
-    "detail": "Traceback (most recent call last):\n  File \"/mnt/data/work_stat/engine/scripts/install_distribution_engine.py\", line 144, in <module>\n    main()\n    ~~~~^^\n  File \"/mnt/data/work_stat/engine/scripts/install_distribution_engine.py\", line 139, in main\n    for name in install(args.source, args.project_root):\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/work_stat/engine/scripts/install_distribution_engine.py\", line 48, in install\n    raise ValueError(\"Missing platform-specific runtime targets: \" + \", \".join(sorted(missing)))\nValueError: Missing platform-specific runtime targets: claude_project, claude_skills",
-    "runtime_parity_status": "unverified",
-    "release_ready": false
+    "status": "built_pending_host_acceptance",
+    "stage": "canonical_distribution_build",
+    "runtime_target_upgrade": {
+      "status": "upgraded",
+      "runtime_target_contract": 2,
+      "analysis_review_required": false
+    },
+    "archives": [
+      "statistikassistenten-chat-1.7.0.zip",
+      "statistikassistenten-claude-plugin-1.7.0.zip",
+      "statistikassistenten-claude-project-1.7.0.zip",
+      "statistikassistenten-claude-skills-1.7.0.zip",
+      "statistikassistenten-engine-1.7.0.zip",
+      "statistikassistenten-opencode-1.7.0.zip",
+      "statistikassistenten-plugin-1.7.0.zip",
+      "statistikassistenten-project-1.7.0.zip"
+    ],
+    "artifacts": {
+      "status": "verified_build_only",
+      "plugin": "structurally_verified",
+      "plugin_skills": [
+        "skills/statistikkallor/SKILL.md",
+        "skills/statistikkvalitet/SKILL.md",
+        "skills/statistikpresentation/SKILL.md"
+      ],
+      "engine_archive": "statistikassistenten-engine-1.7.0.zip"
+    },
+    "plugin_repair": {
+      "status": "already_declared",
+      "skill_count": 3
+    },
+    "engine_recovery": {
+      "status": "already_declared"
+    },
+    "runtime_parity_status": "structural_build_only",
+    "release_ready": false,
+    "local_validation": {
+      "canonical_lint": "PASS (0 errors, 0 warnings)",
+      "pytest": "150 passed; 1 dependency deprecation warning",
+      "model_robustness": "PASS",
+      "project_hygiene": "PASS",
+      "distributions": "PASS",
+      "delivery_contract": "PASS",
+      "engine_handoff": "PASS (32 files, extracted selftest)",
+      "host_acceptance": "not tested",
+      "github_ci": "pending"
+    }
   },
   "generic_discovery": {
     "schema_version": 1,
@@ -221,36 +291,50 @@
     "source_files": [
       {
         "path": ".github/workflows/ci.yml",
-        "sha256": "a6e918754730f4a35fc0e5dc9c091c2c27f88d18df7243dd0ac291c75fd0ad8c",
-        "size": 4168,
+        "sha256": "df6e3425fb27326cf60d370ac85e78545df8d583931b29b630b283e3bbe08310",
+        "size": 4023,
         "candidate_roles": [
           "configuration_candidate"
         ]
       },
       {
         "path": ".github/workflows/release.yml",
-        "sha256": "25c01086861a0dae390891dcf9adb2eeb7fe4f1bda32cbbea1d413f6125c80d1",
-        "size": 3719,
+        "sha256": "01c5e90f5d542e9f636e86b54231546eb2fb81d5eceb4f4876cdf04a36dca1a8",
+        "size": 4312,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "09c0e576f2179f99245af6fe070bf26bcaa9caa3a03d2f8a0adf01813a041f20",
+        "size": 240,
+        "candidate_roles": []
+      },
+      {
+        "path": "MIGRATION-REPORT.json",
+        "sha256": "628fd40eb7c3423d4bdd5b7d88bff07f24739cce0bc133a7ab9e586bcefc16c8",
+        "size": 76937,
         "candidate_roles": [
           "configuration_candidate"
         ]
       },
       {
         "path": "PROJECT.md",
-        "sha256": "742f6dabb69c37c4516d289b24576141727d1918a21d9ec993b9152e2acbfa34",
-        "size": 959,
+        "sha256": "eb9d67dc04d169d4f1748bc2d93c367433cb615e2ba70ce73bde6b9184848800",
+        "size": 1947,
         "candidate_roles": []
       },
       {
         "path": "README.md",
-        "sha256": "040c154fe4f8a3f490c84e693df5e71452b4f9a4d9e9082cfdf335d1ff71da1a",
-        "size": 5637,
+        "sha256": "7debdeaf2b09a56ce33782ee6c84fb2dc104b29776ca4c6072cb94ce4a6901e5",
+        "size": 6117,
         "candidate_roles": []
       },
       {
         "path": "STATUS.md",
-        "sha256": "c2ed031ed8bf73b7822ed4432a2a04f963dfc604c7499e79f2cd4688ab8d0ef0",
-        "size": 1604,
+        "sha256": "73690b9f812aa36fb41153293ab2257f2b58dc40e7c0d0513b92dd7c0c467d99",
+        "size": 3585,
         "candidate_roles": []
       },
       {
@@ -406,6 +490,30 @@
         "candidate_roles": []
       },
       {
+        "path": "canonical/core.md",
+        "sha256": "36352df212cf5b879745297c5e940c5c70d2ab2fdc00afd2bc02b021c949d1da",
+        "size": 3085,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/skills/statistikkallor/behavior.md",
+        "sha256": "cfa4f8da518ff14b57c1418c3fd5f44289a0ac644e18d4fc9e3556ad922debd0",
+        "size": 3854,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/skills/statistikkvalitet/behavior.md",
+        "sha256": "4386df57344c5a8849fb9ac2562b9177e6d54fcdd8a0f211bf7e473055888af9",
+        "size": 1388,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/skills/statistikpresentation/behavior.md",
+        "sha256": "27c251e892415c37244626433e940c9977f98d3d4ea8892b12b30b9df8fbf750",
+        "size": 1044,
+        "candidate_roles": []
+      },
+      {
         "path": "docs/adaptive-source-query-plan-design.md",
         "sha256": "cf58167ed96878c0ca7cedd3f3d7eead0d1a5e95c344ee40cadb9d9e1e455610",
         "size": 5307,
@@ -439,8 +547,8 @@
       },
       {
         "path": "docs/development-plan.md",
-        "sha256": "776b9b2d0c4ac083b57f571b23919b645eaa8acf170f1687e39f5fb976ef1668",
-        "size": 8128,
+        "sha256": "164d8488090195c0a2c0b7735bc15e5c6478d0f58ace6eb22862b8d77bede36f",
+        "size": 9021,
         "candidate_roles": [
           "knowledge_candidate"
         ]
@@ -449,6 +557,46 @@
         "path": "docs/drug-source-followup-analysis.md",
         "sha256": "056c36dfc43c881b21b026505b49e486319eba269f2282df9c292f7ace42c245",
         "size": 4121,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/engine-assessment.md",
+        "sha256": "de6b9e96fcca37b78d8809e95f048ed9c0ebce0e67cb626d35ececb4405ca379",
+        "size": 1162,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/functional-acceptance-tests.md",
+        "sha256": "9e5356b745af859eccdd2e8ea46343f5cff94028b02539ba2d506762430d9f75",
+        "size": 7373,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-1.6.33.md",
+        "sha256": "ea4d733f1f2265693f0bba09353fdf750539ea2308ad2816a3431135e0a9d153",
+        "size": 2644,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/modular-skills-migration.md",
+        "sha256": "c63c8f1557a578e05b3ce7b9f715be53bace5abc7d3f8bd807db90d11babf526",
+        "size": 1528,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/plugin-engine-handoff.md",
+        "sha256": "a55708c674237c5979f6ba16f902b002f11d21ed45877a46ef1aa3b8759e7b05",
+        "size": 2263,
         "candidate_roles": [
           "knowledge_candidate"
         ]
@@ -623,8 +771,8 @@
       },
       {
         "path": "gpt-project.yaml",
-        "sha256": "e88edfb8f114f2e7ec7cd4ca4619a7a206e4bc92522b232e30c1f1dd3e750038",
-        "size": 18080,
+        "sha256": "e0188313d745e6d4848ce65b5679d1d6a781a8687a6b26730ac0a4e9d10847df",
+        "size": 21796,
         "candidate_roles": [
           "configuration_candidate"
         ]
@@ -1361,6 +1509,14 @@
         ]
       },
       {
+        "path": "schemas/claude-portable-runtime.schema.json",
+        "sha256": "9c204e39ce45c3dfc5b87663946bfcfd0571f12879c567c4ff1739cf340ed2b0",
+        "size": 1067,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
         "path": "schemas/comext-adapter.schema.json",
         "sha256": "e577a40b89ed8f6563b4c8e089742e73242630acc2127b022f81de990b963cd0",
         "size": 1085,
@@ -1418,8 +1574,8 @@
       },
       {
         "path": "schemas/skill-contract.schema.json",
-        "sha256": "e7881ab5fb193c40938f401d5b18412bfc9611fddf1e1b57cd60eb3263f9d655",
-        "size": 1191,
+        "sha256": "a71a06423c1bb2530b9c441576240cf454a3269da0476a5774126023e339bd25",
+        "size": 1823,
         "candidate_roles": [
           "configuration_candidate"
         ]
@@ -1521,6 +1677,14 @@
         ]
       },
       {
+        "path": "scripts/build_distributions.py",
+        "sha256": "699b7261c1d56dfc4fd51ae23e04b0cb767e4676ade8fa8f8bc7a0a69e6cb389",
+        "size": 85834,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
         "path": "scripts/calculation_engine.py",
         "sha256": "4f03484fc049e68909fd4a11d1e44fa5babcf4ec1ac870a0bb469d2927170699",
         "size": 11739,
@@ -1548,6 +1712,14 @@
         "path": "scripts/energimyndigheten_adapter.py",
         "sha256": "ef1f922d5dc3319d24edf539e823026400bb03622dd2221ad7c044665297a507",
         "size": 1565,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/engine_selftest.py",
+        "sha256": "afca3fa12229c71778354ac81bb4d3e941d5a91144e0d2cf6d540ce03c050154",
+        "size": 1633,
         "candidate_roles": [
           "script_candidate"
         ]
@@ -1604,6 +1776,38 @@
         "path": "scripts/kolada_adapter.py",
         "sha256": "94428f2f9af446df588ccd3d80737975c6a8af54a0b20fcc7d7b38600d66a4a3",
         "size": 2557,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/canonical_skill_sources.py",
+        "sha256": "4d9d0c17ca9cbbe86367254aa0c9da8eb4a6111c7fac2751b3e0c3667c0fa4a9",
+        "size": 5698,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/engine_package.py",
+        "sha256": "5de660816236cf4dab7d5688f886ee90017d7ad756db9e0c261e5376d2598a79",
+        "size": 3385,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_model.py",
+        "sha256": "875ba961f8840437f01736abb74b414baf3aa96ce376cf6953381a3f4ac617f7",
+        "size": 18918,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_resource_audit.py",
+        "sha256": "5356e814d8aa4a9480b619c05316e0641c403d534744138ccdef704ad18f8ba0",
+        "size": 1333,
         "candidate_roles": [
           "script_candidate"
         ]
@@ -1721,6 +1925,38 @@
         ]
       },
       {
+        "path": "scripts/validate_distributions.py",
+        "sha256": "5c7d2d0d7d7f03aa85e280255248ed6b9b80edbd328edb8a12f951d5eb89fe2b",
+        "size": 26413,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_generated_delivery.py",
+        "sha256": "5d4944d9c82b76494168ac8f5fba3b5eea941ef2fc0f443ca43d010b92abd511",
+        "size": 13322,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_portable_skills.py",
+        "sha256": "35a67fe7852625b122e212cad6435ed7453d4428e13102da6c6d3ec4fc406290",
+        "size": 4490,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/verify_plugin_engine_handoff.py",
+        "sha256": "03203ad9dc6f7830e81c3fa5e5fe1b6771d45d5dec41391fc06faf2f31c652e9",
+        "size": 3336,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
         "path": "scripts/who_adapter.py",
         "sha256": "884f7fbd143d5401e00c44db01a04952736b4b843fcdc4550cf5b2b3b91581da",
         "size": 802,
@@ -1746,6 +1982,18 @@
         "path": "templates/COMPATIBILITY.custom-gpt.md.tpl",
         "sha256": "e335703f132da96ca225ac4e3011a53eb79a25ba61861bbef2ba76a96159b701",
         "size": 661,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.claude-plugin.md.tpl",
+        "sha256": "3a418e20ca9b0a8ab957932d880fbcf2fe262acd6dccb4f948746c64ed2a648e",
+        "size": 735,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.claude.md.tpl",
+        "sha256": "063f6dbd7eb78ca18c4f086a1e11dde226b60a0c4b33ee42ba0a920fc9a4237d",
+        "size": 847,
         "candidate_roles": []
       },
       {
@@ -1893,6 +2141,14 @@
         ]
       },
       {
+        "path": "tests/test_modular_behavior_contract.py",
+        "sha256": "96920e384ed07fabc1a801310b25d0e4b576b931140c2f6c8f9cb2ce5b25afb8",
+        "size": 2657,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
         "path": "tests/test_more_open_sources.py",
         "sha256": "886e80a65dd126c449b7013b95321bc06bade96e2738f8fee777a61bc21725f8",
         "size": 3029,
@@ -1904,6 +2160,14 @@
         "path": "tests/test_opencode_dispatch.py",
         "sha256": "2f50f1579b5ac36c52fcf603c83033fcc7e93fc71f04f63be961b4bf1d121de6",
         "size": 1065,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_plugin_engine_handoff.py",
+        "sha256": "845c38d6cca37d2f55fd3ce2408caabc252dffb48b654d620998ef898aafc7d5",
+        "size": 1376,
         "candidate_roles": [
           "script_candidate"
         ]
@@ -2032,6 +2296,11 @@
         "docs/calculations-and-combined-measures.md",
         "docs/development-plan.md",
         "docs/drug-source-followup-analysis.md",
+        "docs/engine-assessment.md",
+        "docs/functional-acceptance-tests.md",
+        "docs/migration-1.6.33.md",
+        "docs/modular-skills-migration.md",
+        "docs/plugin-engine-handoff.md",
         "docs/presentation-and-export.md",
         "docs/quality-and-method-gates.md",
         "docs/release-and-ci.md",
@@ -2049,10 +2318,12 @@
         "scripts/arbetsformedlingen_adapter.py",
         "scripts/bis_adapter.py",
         "scripts/bra_adapter.py",
+        "scripts/build_distributions.py",
         "scripts/calculation_engine.py",
         "scripts/comext_adapter.py",
         "scripts/ecb_adapter.py",
         "scripts/energimyndigheten_adapter.py",
+        "scripts/engine_selftest.py",
         "scripts/euda_adapter.py",
         "scripts/eurostat_adapter.py",
         "scripts/external_source_validator.py",
@@ -2060,6 +2331,10 @@
         "scripts/forsakringskassan_adapter.py",
         "scripts/jordbruksverket_adapter.py",
         "scripts/kolada_adapter.py",
+        "scripts/lib/canonical_skill_sources.py",
+        "scripts/lib/engine_package.py",
+        "scripts/lib/project_model.py",
+        "scripts/lib/project_resource_audit.py",
         "scripts/oecd_adapter.py",
         "scripts/opencode_dispatch.py",
         "scripts/postprocess_opencode.py",
@@ -2074,6 +2349,10 @@
         "scripts/statskontoret_adapter.py",
         "scripts/svk_adapter.py",
         "scripts/tullverket_adapter.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_generated_delivery.py",
+        "scripts/validate_portable_skills.py",
+        "scripts/verify_plugin_engine_handoff.py",
         "scripts/who_adapter.py",
         "scripts/worldbank_adapter.py",
         "tests/test_adaptive_source_planner_runtime.py",
@@ -2090,8 +2369,10 @@
         "tests/test_external_source_quality_gate.py",
         "tests/test_external_source_validator.py",
         "tests/test_international_sources.py",
+        "tests/test_modular_behavior_contract.py",
         "tests/test_more_open_sources.py",
         "tests/test_opencode_dispatch.py",
+        "tests/test_plugin_engine_handoff.py",
         "tests/test_presentation_export.py",
         "tests/test_quality_gate.py",
         "tests/test_scb_adapter.py",
@@ -2110,6 +2391,7 @@
       "configuration_candidate": [
         ".github/workflows/ci.yml",
         ".github/workflows/release.yml",
+        "MIGRATION-REPORT.json",
         "evals/model-compatibility/01-multi-turn-retention.yaml",
         "evals/model-compatibility/02-error-recovery.yaml",
         "evals/model-compatibility/03-terminal-behavior.yaml",
@@ -2200,6 +2482,7 @@
         "schemas/bra-adapter.schema.json",
         "schemas/calculation-result.schema.json",
         "schemas/capability-contract.schema.json",
+        "schemas/claude-portable-runtime.schema.json",
         "schemas/comext-adapter.schema.json",
         "schemas/eurostat-adapter.schema.json",
         "schemas/external-source-assessment.schema.json",
@@ -2228,13 +2511,32 @@
     "runtime_activated": false
   },
   "project_hygiene": {
-    "status": "review_required",
+    "status": "completed_locally",
     "missing_documents": [],
     "possible_stale_versions": [
       {
         "file": "README.md",
         "mentioned_versions": [
-          "1.5.0"
+          "1.5.0",
+          "1.6.33"
+        ]
+      },
+      {
+        "file": "PROJECT.md",
+        "mentioned_versions": [
+          "1.6.33"
+        ]
+      },
+      {
+        "file": "STATUS.md",
+        "mentioned_versions": [
+          "1.6.33"
+        ]
+      },
+      {
+        "file": "docs/development-plan.md",
+        "mentioned_versions": [
+          "1.6.33"
         ]
       }
     ],
@@ -2245,12 +2547,9 @@
     "open_migration_checklists": [],
     "unresolved_status_claims": [],
     "files_deleted": [],
-    "documentation_modified": false,
+    "documentation_modified": true,
     "required_actions": [
-      "Update README, PROJECT, STATUS, development plan and migration checklist together.",
-      "Compare legacy validator behavior with canonical checks before deleting any file.",
-      "Reconcile CI identifiers and actual validation evidence; do not claim host parity from ZIP builds.",
-      "Verify no documentation points at removed paths before release."
+      "Verify GitHub CI and host runtime acceptance; legacy tools retained for historical traceability."
     ]
   },
   "migration_steps": [
@@ -2267,26 +2566,26 @@
     {
       "id": "engine",
       "title": "Bedöm och installera kanonisk byggmotor",
-      "status": "pending_or_blocked"
+      "status": "completed"
     },
     {
       "id": "distributions",
-      "title": "Bygg och kontrollera fem distributioner",
-      "status": "pending_or_blocked"
+      "title": "Bygg och kontrollera aktiverade distributioner",
+      "status": "completed"
     },
     {
       "id": "hygiene",
       "title": "Uppdatera dokumentation och granska äldre filer",
-      "status": "review_required"
+      "status": "completed"
     },
     {
       "id": "release",
       "title": "Slutverifiera runtime och release",
-      "status": "pending"
+      "status": "pending_host_and_ci"
     }
   ],
   "next_step": {
-    "id": "engine",
-    "title": "Bedöm och installera kanonisk byggmotor"
+    "id": "release",
+    "title": "Verifiera GitHub Actions och faktiska runtimevärdar"
   }
 }

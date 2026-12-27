@@ -1,7 +1,8 @@
 project:
   id: statistikassistenten
   name: Statistikassistenten
-  description: Assistent för verifierbara frågor mot officiell svensk, europeisk och global statistik.
+  description: Assistent för verifierbara frågor mot officiell svensk, europeisk och
+    global statistik.
   language: sv
   profile: workflow_research_heavy
   lifecycle: development
@@ -17,26 +18,33 @@ analysis:
     - runtime_id: chatgpt_custom
       suitability: reduced
       activate_by_default: false
-      reason: Byggd och validerad Custom GPT-distribution med nyckelfria Actions och verifierade officiella fallback-vägar
-        för stödda källor.
-    - runtime_id: claude_projects
+      reason: Byggd och validerad Custom GPT-distribution med nyckelfria Actions och
+        verifierade officiella fallback-vägar för stödda källor.
+    - runtime_id: claude_project
       suitability: reduced
-      activate_by_default: false
+      activate_by_default: true
       reason: Instruktioner kan porteras men extern verktygsparitet kan inte förutsättas.
     - runtime_id: claude_skills
       suitability: reduced
-      activate_by_default: false
-      reason: Skill-paket går att bygga men exekveringsparitet med statistikskript är inte verifierad.
+      activate_by_default: true
+      reason: Skill-paket går att bygga men exekveringsparitet med statistikskript
+        är inte verifierad.
     - runtime_id: opencode
       suitability: equivalent
       activate_by_default: true
-      reason: Byggd OpenCode-workspace med AGENTS.md, canonical Knowledge och genererade custom tools för de deterministiska
-        statistikskripten.
+      reason: Byggd OpenCode-workspace med AGENTS.md, canonical Knowledge och genererade
+        custom tools för de deterministiska statistikskripten.
     - runtime_id: openai_plugin
       suitability: equivalent_runtime_dependent
       activate_by_default: true
-      reason: Skills-first runtime kan bevara canonical statistikflöde när hosten erbjuder web/HTTP och structured
-        data; lokala scripts är rekommenderade guardrails med degrade-fallback.
+      reason: Skills-first runtime kan bevara canonical statistikflöde när hosten
+        erbjuder web/HTTP och structured data; lokala scripts är rekommenderade guardrails
+        med degrade-fallback.
+    - runtime_id: claude_plugin
+      suitability: reduced
+      activate_by_default: true
+      reason: Strukturellt byggbar med start-skill; verifierad statistik kräver webb/API
+        och strukturerade data. Python- och hostparitet ej verifierade.
 instructions:
   mode: modular_skills
   canonical: canonical/core.md
@@ -59,7 +67,8 @@ capabilities:
   requirements:
     web:
       level: required
-      reason: Aktuell metadata och officiell statistik måste kunna verifieras vid frågetillfället.
+      reason: Aktuell metadata och officiell statistik måste kunna verifieras vid
+        frågetillfället.
     filesystem:
       read: recommended
       write: recommended
@@ -203,6 +212,12 @@ runtime:
     validation:
       require_skill: true
       require_skill_frontmatter: true
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 build:
   build_chat_zip: true
   build_custom_gpt_zip: false
@@ -211,6 +226,7 @@ build:
   build_claude_skills_zip: true
   build_opencode_zip: true
   build_plugin_zip: true
+  build_claude_plugin_zip: true
 build_system:
   targets:
   - project
@@ -219,6 +235,7 @@ build_system:
   - claude_project
   - claude_skills
   - opencode
+  - claude_plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -250,13 +267,21 @@ build_system:
       builder: claude_skills
       artifact_type: claude_skills_zip
       filename_pattern: <project-id>-claude-skills-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
+  runtime_target_contract: 2
 runtime_parity:
   registered_runtimes:
   - chatgpt_chat
-  - claude_projects
   - opencode
   - openai_plugin
   - claude_skills
+  - claude_project
+  - claude_plugin
 skills:
   contract_version: 1
   schema: schemas/skill-contract.schema.json
@@ -264,16 +289,67 @@ skills:
   definitions:
   - id: statistikkallor
     name: Statistikkällor
-    description: Välj och verifiera officiella statistikkällor, metadata, koder och datauttag, inklusive extern källgranskning.
+    description: Välj och verifiera officiella statistikkällor, metadata, koder och
+      datauttag, inklusive extern källgranskning.
     source: canonical/skills/statistikkallor/behavior.md
+    references:
+    - knowledge/source-registry.yaml
+    - knowledge/source-and-method-reference.md
+    - knowledge/custom-gpt-actions.md
+    assets: []
+    scripts:
+    - scripts/source_planner.py
+    - scripts/adaptive_source_planner.py
+    - scripts/external_source_validator.py
+    - scripts/scb_adapter.py
+    - scripts/eurostat_adapter.py
+    - scripts/comext_adapter.py
+    - scripts/bra_adapter.py
+    - scripts/kolada_adapter.py
+    - scripts/socialstyrelsen_adapter.py
+    - scripts/folkhalsodata_adapter.py
+    - scripts/arbetsformedlingen_adapter.py
+    - scripts/riksbank_adapter.py
+    - scripts/energimyndigheten_adapter.py
+    - scripts/forsakringskassan_adapter.py
+    - scripts/jordbruksverket_adapter.py
+    - scripts/skolverket_adapter.py
+    - scripts/smhi_adapter.py
+    - scripts/worldbank_adapter.py
+    - scripts/oecd_adapter.py
+    - scripts/who_adapter.py
+    - scripts/bis_adapter.py
+    - scripts/ecb_adapter.py
+    - scripts/euda_adapter.py
+    - scripts/tullverket_adapter.py
+    - scripts/statskontoret_adapter.py
+    - scripts/svk_adapter.py
   - id: statistikkvalitet
     name: Statistikkvalitet
-    description: Kör DATA-, METHOD-, PROVENANCE- och QUALITY-GATE, normalisering och verifierbara beräkningar.
+    description: Kör DATA-, METHOD-, PROVENANCE- och QUALITY-GATE, normalisering och
+      verifierbara beräkningar.
     source: canonical/skills/statistikkvalitet/behavior.md
+    references:
+    - knowledge/source-registry.yaml
+    - knowledge/source-and-method-reference.md
+    assets: []
+    scripts:
+    - scripts/calculation_engine.py
+    - scripts/quality_gate.py
   - id: statistikpresentation
     name: Statistikpresentation
-    description: Presentera verifierade statistiksvar och exportera observationer med tydliga metodnoter och källor.
+    description: Presentera verifierade statistiksvar och exportera observationer
+      med tydliga metodnoter och källor.
     source: canonical/skills/statistikpresentation/behavior.md
+    references:
+    - knowledge/source-registry.yaml
+    - knowledge/source-and-method-reference.md
+    - knowledge/custom-gpt-actions.md
+    assets: []
+    scripts:
+    - scripts/presentation_export.py
+    - scripts/quality_gate.py
+  resource_policy: explicit
 knowledge_architecture:
   canonical_root: knowledge
   principle: domain_reference_only
@@ -373,7 +449,8 @@ tools:
   - id: adaptive-source-planner
     type: script
     requirement: recommended
-    purpose: Validera semantisk frågeplan mot source registry och välj direct eller review_before_execution.
+    purpose: Validera semantisk frågeplan mot source registry och välj direct eller
+      review_before_execution.
     script: scripts/adaptive_source_planner.py
     deterministic: true
     mutates_workspace: false
@@ -382,7 +459,8 @@ tools:
   - id: external-source-validator
     type: script
     requirement: recommended
-    purpose: Verifiera externa tier B/C-källor och skapa obligatorisk disclosure innan de används.
+    purpose: Verifiera externa tier B/C-källor och skapa obligatorisk disclosure innan
+      de används.
     script: scripts/external_source_validator.py
     deterministic: true
     mutates_workspace: false
@@ -517,7 +595,8 @@ tools:
   - id: worldbank-adapter
     type: script
     requirement: recommended
-    purpose: Bygg verifierade globala indikatoruttag via World Bank Indicators API v2.
+    purpose: Bygg verifierade globala indikatoruttag via World Bank Indicators API
+      v2.
     script: scripts/worldbank_adapter.py
     deterministic: true
     mutates_workspace: false
@@ -571,7 +650,8 @@ tools:
   - id: tullverket-adapter
     type: script
     requirement: recommended
-    purpose: Planera verifierade uttag från Tullverkets publika beslagsstatistik och CSV-export.
+    purpose: Planera verifierade uttag från Tullverkets publika beslagsstatistik och
+      CSV-export.
     script: scripts/tullverket_adapter.py
     deterministic: true
     mutates_workspace: false
@@ -589,7 +669,8 @@ tools:
   - id: svk-adapter
     type: script
     requirement: recommended
-    purpose: Planera verifierade uttag från Svenska kraftnäts Mimer API för elproduktion och elförbrukning.
+    purpose: Planera verifierade uttag från Svenska kraftnäts Mimer API för elproduktion
+      och elförbrukning.
     script: scripts/svk_adapter.py
     deterministic: true
     mutates_workspace: false

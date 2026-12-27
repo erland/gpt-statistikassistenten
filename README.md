@@ -36,7 +36,7 @@ Assistenten verifierar metadata före datauttag och skiljer alltid på hämtade 
 
 - `gpt-project.yaml` – canonical projektkonfiguration och kontrakt
 - `project-status.yaml` – auktoritativ projektstatus
-- `assistant/instructions.md` – canonical beteende
+- `canonical/core.md` och `canonical/skills/` – canonical beteende
 - `docs/development-plan.md` – utvecklingsplan
 - `PROJECT.md` – målbild och arkitektur
 - `STATUS.md` – läsbar status
@@ -48,7 +48,7 @@ Assistenten verifierar metadata före datauttag och skiljer alltid på hämtade 
 
 ## Distributioner
 
-Migrerade distributionsmål med GPT Byggaren 1.6.33 är ChatGPT Chat, Claude Projects, Claude Skills, OpenCode och OpenAI Plugin. Historisk ChatGPT Custom-konfiguration finns kvar som källmaterial men genereras inte som aktiv distribution. Paketbygge och strukturell validering är verifierade, men värdmiljötest av runtime är ännu inte utfört.
+Migrerade distributionsmål med GPT Byggaren 1.7.1 är ChatGPT Chat, Claude Projects, Claude Skills, Claude Plugin, OpenCode och OpenAI Plugin. Claude Plugin startas med `/statistikassistenten:start`. Historisk ChatGPT Custom-konfiguration finns kvar som källmaterial men genereras inte som aktiv distribution. Paketbygge och strukturell validering är verifierade, men värdmiljötest av runtime är ännu inte utfört.
 
 OpenAI Plugin är skills-first med `equivalent_runtime_dependent` parity. Web/HTTP och structured data krävs för kärnflödet. Paketerade Python-scripts används som deterministiska guardrails när hostens code execution är tillgänglig; annars används deras deklarerade `degrade`-fallback utan simulerade scriptresultat.
 ## Implementerade kärnfunktioner
@@ -83,12 +83,12 @@ OpenAI Plugin är skills-first med `equivalent_runtime_dependent` parity. Web/HT
 
 ## CI och release
 
-- `.github/workflows/ci.yml` kör lint, robusthetskontroll, regressionstester, final hygiene, bygger projekt + Chat + Custom GPT + OpenCode + OpenAI Plugin och validerar distributionerna.
+- `.github/workflows/ci.yml` kör lint, robusthetskontroll, regressionstester, final hygiene, bygger projekt, sex runtime-distributioner och separat statistik-Engine och validerar distributionerna.
 - `.github/workflows/release.yml` triggas när en GitHub Release publiceras. Taggar som `v1.0.0` eller `v1.0.0-rc1` styr versionsnumret i artefakterna.
 - Release-workflow bifogar alla ZIP-filer, `SHA256SUMS.txt` och `DELIVERY-MANIFEST.json` till releasen.
-- Custom GPT:s OpenAPI Actions ligger canonical i `runtime-assets/custom-gpt/actions/` och följer därför med deterministiskt i varje releasebygge.
+- Custom GPT:s OpenAPI Actions ligger canonical i `runtime-assets/custom-gpt/actions/` och bevaras som historiskt källmaterial; Custom GPT byggs inte.
 - OpenAI Plugin använder hostens web/API-capabilities och paketerar canonical Knowledge som references, templates som assets och deklarerade runtime-scripts som skill-resurser.
-- Historiska byggverktyg från GPT Byggaren 1.5.0 finns bevarade under `tools/gpt_builder/` i väntan på CI-genomgång. GPT Byggaren 1.6.33:s kanoniska distributionsmotor är installerad under `scripts/`; CI har ännu inte verifierats mot den nya motorn.
+- Historiska byggverktyg från GPT Byggaren 1.5.0 finns bevarade under `tools/gpt_builder/` i väntan på CI-genomgång. GPT Byggaren 1.7.1:s kanoniska distributionsmotor är installerad under `scripts/`; CI använder samma versionslåsta motor. Se `docs/migration-1.7.1.md`.
 
 ### Plugin/Engine efter migreringssteg 4
 Den separata statistik-Engine och Plugin-resurserna jämförs i CI/release; se `docs/plugin-engine-handoff.md`. Verklig Plugin-värdparitet är ännu inte testad.

@@ -31,3 +31,8 @@ Projektet använder nivån **guided**. Kritiska gates ligger direkt i canonical 
 Se `docs/migration-1.6.33.md` för öppna frågor och verifieringsomfattning.
 
 Plugin/Engine-överlämningen och dess verifieringsgränser: `docs/plugin-engine-handoff.md`.
+
+
+## Migration mot GPT Byggaren 1.7.1 (2026-12-27)
+
+Byggkontrakt 2 med sex aktiva distributionsmål, inklusive Claude Plugin med start-skill. Befintliga tre domänskills, statistikskript och separat Engine bevaras. Projektets föreslagna release är v1.7.0; GitHub Release-taggen styr versionsnumret. Se `docs/migration-1.7.1.md` för verifiering och kvarstående host-/CI-gates.
